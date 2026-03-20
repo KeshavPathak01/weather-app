@@ -1,17 +1,38 @@
-import React from 'react'
-import {useWeather} from '../context/Weather'
+import React from 'react';
+import { useWeather } from '../context/Weather';
 
-const Card=()=>{
-     
-    const weather=useWeather();
+const Card = () => {
+  const { data } = useWeather();
 
-    return (
-        <div className="card">
-            <img src={weather.data?.current?.condition.icon} alt=''/>
-            <h2>{weather.data?.current?.temp_c} {weather.data?.current?.temp_c && <>C</>}</h2>
-            <h5>{weather.data?.location?.name}{weather.data?.current?.temp_c && <>, </>} {weather.data?.location?.region}{weather.data?.current?.temp_c && <>, </>} {weather.data?.location?.country}</h5>
-        </div>
-    )
-}
+  if (!data) {
+    return <p className="loading">Loading weather...</p>;
+  }
+
+  const { location, current } = data;
+
+  return (
+    <div className="card">
+      <div className="card-top">
+        <img
+          src={current?.condition?.icon}
+          alt="weather icon"
+          className="weather-icon"
+        />
+        <h2 className="temp">{current?.temp_c}°C</h2>
+      </div>
+
+      <div className="card-middle">
+        <h3 className="city">{location?.name}</h3>
+        <p className="region">
+          {location?.region}, {location?.country}
+        </p>
+      </div>
+
+      <div className="card-bottom">
+        <p className="condition">{current?.condition?.text}</p>
+      </div>
+    </div>
+  );
+};
 
 export default Card;

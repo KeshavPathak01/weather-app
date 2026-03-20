@@ -1,18 +1,31 @@
 import React from "react";
-import {useWeather} from '../context/Weather'
+import { useWeather } from "../context/Weather";
 
-const Input=()=>{
-    
-    const weather=useWeather();
+const Input = () => {
+    const { searchCity, setSearchCity, fetchData } = useWeather();
+
+    const handleKeyDown = (e) => {
+        if (e.key === "Enter") {
+            fetchData();
+        }
+    };
 
     return (
-        <input
-        className="input-field"
-        placeholder="Search here"
-        value={weather.value}
-        onChange={((e)=>weather.setSearchCity(e.target.value))}
-        />
-    )
-}
+        <div className="input-container">
+            <input
+                className="input-field"
+                type="text"
+                placeholder="🔍 Search city..."
+                value={searchCity || ""}
+                onChange={(e) => setSearchCity(e.target.value)}
+                onKeyDown={handleKeyDown}
+            />
 
-export default Input; 
+            <button className="search-btn" onClick={fetchData}>
+                Search
+            </button>
+        </div>
+    );
+};
+
+export default Input;
